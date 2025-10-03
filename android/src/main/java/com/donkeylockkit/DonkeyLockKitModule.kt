@@ -12,7 +12,11 @@ import com.facebook.react.modules.core.DeviceEventManagerModule
 class DonkeyLockKitModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaModule(reactContext) {
 
   override fun getName(): String {
-    return "DonkeyLockKit"
+    return NAME
+  }
+
+  companion object {
+    const val NAME = "DonkeyLockKit"
   }
 
   @ReactMethod

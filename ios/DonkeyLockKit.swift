@@ -9,6 +9,10 @@
 import Foundation
 import DonkeyLockKit
 
+#if RCT_NEW_ARCH_ENABLED
+import DonkeyLockKitSpec
+#endif
+
 @objc(DonkeyLockKit)
 class DonkeyLockKit: RCTEventEmitter {
     @objc func setLogLevel(_ logLevel: NSNumber) {
@@ -71,6 +75,10 @@ class DonkeyLockKit: RCTEventEmitter {
         true
     }
 }
+
+#if RCT_NEW_ARCH_ENABLED
+extension DonkeyLockKit: NativeDonkeyLockKitSpec {}
+#endif
 
 extension LogLevel {
     init(logLevel: NSNumber) {

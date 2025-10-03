@@ -1,4 +1,5 @@
-import { NativeModules, Platform } from 'react-native';
+import { Platform, TurboModuleRegistry } from 'react-native';
+import type { Spec } from './NativeDonkeyLockKit';
 
 const LINKING_ERROR =
   `The package 'donkey-lock-kit' doesn't seem to be linked. Make sure: \n\n` +
@@ -6,10 +7,16 @@ const LINKING_ERROR =
   '- You rebuilt the app after installing the package\n' +
   '- You are not using Expo managed workflow\n';
 
-const DonkeyLockKit = NativeModules.DonkeyLockKit
-  ? NativeModules.DonkeyLockKit
+const isTurboModuleEnabled = (global as any).__turboModuleProxy != null;
+
+const DonkeyLockKitModule: Spec = isTurboModuleEnabled
+  ? TurboModuleRegistry.getEnforcing<Spec>('DonkeyLockKit')
+  : require('./NativeDonkeyLockKit').default;
+
+const DonkeyLockKit = DonkeyLockKitModule
+  ? DonkeyLockKitModule
   : new Proxy(
-      {},
+      {} as Spec,
       {
         get() {
           throw new Error(LINKING_ERROR);
